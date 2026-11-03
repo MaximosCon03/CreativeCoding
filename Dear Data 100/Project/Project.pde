@@ -4,8 +4,9 @@ boolean pageChange = true;
 BlackHole hole;
 
 void setup() {
-  size(1400, 1400);
-  hole = new BlackHole(width / 2, height / 2, 100);
+  size(1200, 1000);
+  hole = new BlackHole(width / 2, height / 2, 125);
+
 }
 void draw() {
   if (pageChange == true) {
