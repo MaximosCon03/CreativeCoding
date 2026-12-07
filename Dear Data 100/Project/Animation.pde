@@ -19,8 +19,10 @@ class BlackHole {
   }
 
   void HoleAndLineDisplay(boolean BlackOrWhitePage) {
-
-    Amount = dataHandling(BlackOrWhitePage);
+    
+    Events EV;
+    EV = new Events();
+    Amount = EV.dataHandling(BlackOrWhitePage);
     rotation = rotation + 0.001;
 
     // Select line colour
@@ -36,7 +38,7 @@ class BlackHole {
     noFill();
 
     // Load the descriptions
-    String[] Figures = FiguredataHandling(BlackOrWhitePage);
+    String[] Figures = EV.FiguredataHandling(BlackOrWhitePage);
 
     // Make sure the number of lines does not exceed descriptions
     if (Figures == null) {
@@ -149,46 +151,5 @@ class BlackHole {
     directionalLight(255, 255, 255, -(mouseX-hw)/hw, -(mouseY-hh)/hh, -1);
     translate(x, y, 0);
     sphere(blackholeSize);
-  }
-
-  // Load and count the events
-  int dataHandling(boolean Mun) {
-
-    String[] IntEvents = loadStrings("InterestingEvents.txt");
-    String[] MunEvents = loadStrings("MundaneEvents.txt");
-
-    int intCount = 0;
-    int munCount = 0;
-
-    if (IntEvents != null) {
-      intCount = IntEvents.length;
-    }
-
-    if (MunEvents != null) {
-      munCount = MunEvents.length;
-    }
-
-    println("Interesting events: " + intCount);
-    println("Mundane events: " + munCount);
-    println("Total events: " + (intCount + munCount));
-
-    if (Mun == true) {
-      return munCount;
-    } else {
-      return intCount;
-    }
-  }
-
-  // Load the descriptions for each event
-  String[] FiguredataHandling(boolean Mun) {
-
-    String[] IntFigures = loadStrings("IntDescript.txt");
-    String[] MunFigures = loadStrings("MunDescript.txt");
-
-    if (Mun == true) {
-      return MunFigures;
-    } else {
-      return IntFigures;
-    }
   }
 }
