@@ -7,6 +7,8 @@ class Events {
     bull = 1.0; 
   }
   
+  
+  
     // Load and count the events
   int dataHandling(boolean Mun) {
 

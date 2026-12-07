@@ -70,7 +70,7 @@ class BlackHole {
         blackholeSize + 100, // fun
         blackholeSize + 150, // shocking
         blackholeSize + 200, // unexpected
-        blackholeSize + 250,   // repetitive
+        blackholeSize + 250, // repetitive
         blackholeSize + 400, // non
         
       };
