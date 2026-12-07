@@ -138,9 +138,17 @@ class BlackHole {
     }
 
     // Draw the black hole centre
+    // Added 3d effect possibly gonna remove it
     noStroke();
     fill(0);
-    ellipse(x, y, blackholeSize * 2, blackholeSize * 2);
+    lightSpecular(200, 200, 200);
+    specular(255, 255, 255);
+    shininess(25);
+    float hw = width /2;
+    float hh = height /2;
+    directionalLight(255, 255, 255, -(mouseX-hw)/hw, -(mouseY-hh)/hh, -1);
+    translate(x, y, 0);
+    sphere(blackholeSize);
   }
 
   // Load and count the events
