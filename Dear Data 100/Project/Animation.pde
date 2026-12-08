@@ -47,7 +47,7 @@ class BlackHole {
     Events EV;
     EV = new Events();
     Amount = EV.dataHandling(BlackOrWhitePage);
-    rotation = rotation + 0.001;
+    rotation = rotation + 0.001; // I regret my decision i believe it be easier to use rotate
 
     // Select line colour
     if (BlackOrWhitePage == true) {
