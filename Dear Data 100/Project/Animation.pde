@@ -18,8 +18,32 @@ class BlackHole {
     Figure = "";
   }
 
-  void HoleAndLineDisplay(boolean BlackOrWhitePage) {
-    
+  float Hole(boolean BlackOrWhitePage) {
+    // Draw the black hole centre
+    // Added 3d effect possibly gonna remove it
+    noStroke();
+    lightSpecular(255, 255, 255);
+    if (BlackOrWhitePage == true) {
+      fill(0);
+      specular(255, 255, 255);
+    } else {
+      fill(255);
+      specular(0, 0, 0);
+    }
+
+    shininess(15);
+    float hw = width /2;
+    float hh = height /2;
+    directionalLight(255, 255, 255, -(mouseX-hw)/hw, -(mouseY-hh)/hh, -1);
+    pushMatrix();
+    translate(x, y, 0);
+    sphere(blackholeSize);
+    popMatrix();
+    return x;
+  };
+
+  void LineDisplay(boolean BlackOrWhitePage) {
+
     Events EV;
     EV = new Events();
     Amount = EV.dataHandling(BlackOrWhitePage);
@@ -35,7 +59,7 @@ class BlackHole {
     }
 
     strokeWeight(1.5);
-    noFill();
+
 
     // Load the descriptions
     String[] Figures = EV.FiguredataHandling(BlackOrWhitePage);
@@ -72,7 +96,7 @@ class BlackHole {
         blackholeSize + 200, // unexpected
         blackholeSize + 250, // repetitive
         blackholeSize + 400, // non
-        
+
       };
 
 
@@ -86,6 +110,8 @@ class BlackHole {
       if (Figure.equals("fun,")) {
         float Xshape = x + cos(angle) * shapeDistance[1];
         float Yshape = y + sin(angle) * shapeDistance[1];
+
+        //-------------- easier to read for me----------------//
         // Draw a square
         rectMode(CENTER);
 
@@ -94,9 +120,11 @@ class BlackHole {
 
         float Xshape = x + cos(angle) * shapeDistance[0];
         float Yshape = y + sin(angle) * shapeDistance[0];
+
+        //-------------- easier to read for me----------------//
         // Draw Star
         float starSize = 20;
-
+        stroke(255, 204, 0);
         line(Xshape - starSize, Yshape,
           Xshape + starSize, Yshape);
 
@@ -108,29 +136,69 @@ class BlackHole {
 
         line(Xshape - starSize, Yshape + starSize,
           Xshape + starSize, Yshape - starSize);
+
+        lightSpecular(255, 255, 255);
+        if (BlackOrWhitePage == true) {
+          stroke(0, 0, 0);
+        } else {
+          stroke(255, 255, 255);
+        }
       } else if (Figure.equals("unexpected,")) {
 
         float Xshape = x + cos(angle) * shapeDistance[2];
         float Yshape = y + sin(angle) * shapeDistance[2];
+
+        //-------------- easier to read for me----------------//
         // Draw a planet
         ellipse(Xshape, Yshape, 30, 30);
+        if (BlackOrWhitePage == true) {
+          stroke(0, 0, 0);
+        } else {
+          stroke(255, 255, 255);
+        }
       } else if (Figure.equals("repetitive,")) {
 
         float Xshape = x + cos(angle) * shapeDistance[3];
         float Yshape = y + sin(angle) * shapeDistance[3];
+
+        //-------------- easier to read for me----------------//
         // Draw a small circle
+        stroke(255, 100, 0);
+        fill(255, 100, 0);
         ellipse(Xshape, Yshape, 15, 15);
+        if (BlackOrWhitePage == true) {
+          stroke(0, 0, 0);
+          fill(255, 255, 255);
+        } else {
+          stroke(255, 255, 255);
+          fill(0, 0, 0);
+        }
       } else if (Figure.equals("non,")) {
 
         float Xshape = x + cos(angle) * shapeDistance[4];
         float Yshape = y + sin(angle) * shapeDistance[4];
+
+
+        //-------------- easier to read for me----------------//
         // Draw a small square
         rectMode(CENTER);
+
         ellipse(Xshape, Yshape, 70, 10);
-        ellipse(Xshape, Yshape, 10, 70);
+        stroke(255, 0, 0);
+        fill(255, 0, 0);
+
+        ellipse(Xshape, Yshape, 20, 20);
+        if (BlackOrWhitePage == true) {
+          stroke(0, 0, 0);
+          fill(255, 255, 255);
+        } else {
+          stroke(255, 255, 255);
+          fill(0, 0, 0);
+        }
       }
 
       // Draw the Bézier curve
+      noFill();
       bezier(
         Xstart, Ystart,
         controlX, controlY,
@@ -138,18 +206,5 @@ class BlackHole {
         Xend, Yend
         );
     }
-
-    // Draw the black hole centre
-    // Added 3d effect possibly gonna remove it
-    noStroke();
-    fill(0);
-    lightSpecular(200, 200, 200);
-    specular(255, 255, 255);
-    shininess(25);
-    float hw = width /2;
-    float hh = height /2;
-    directionalLight(255, 255, 255, -(mouseX-hw)/hw, -(mouseY-hh)/hh, -1);
-    translate(x, y, 0);
-    sphere(blackholeSize);
   }
 }
