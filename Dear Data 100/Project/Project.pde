@@ -1,12 +1,18 @@
+
+// boolean variables
 boolean showBox = false;
 boolean pageChange = true;
 
+// regular float variables
+float contentHeight = 0;
 float scrollOffset = 0;
 float scrollSpeed = 20; // imma make the box scrollable
 
+//classes
 BlackHole hole;
 Events Event;
 
+// list of variables
 int starCount = 250;
 
 float[] starX = new float[starCount];
@@ -43,7 +49,7 @@ void draw() {
   }
 }
 
-void mouseWheel(MouseEvent event) { // only way
+void mouseWheel(MouseEvent event) { // only way processing can tell when you scroll
   float X = width/2;
   float Y = height/2;
 
@@ -51,8 +57,8 @@ void mouseWheel(MouseEvent event) { // only way
     mouseX > X - 175 && mouseX < X + 175 &&
     mouseY > Y - 100 && mouseY < Y + 100) {
     scrollOffset -= event.getCount() * scrollSpeed;
-    scrollOffset = constrain(scrollOffset, -500, 0); // minimum and maximum - no no do not exceed between these numbers
-  }
+    scrollOffset = constrain(scrollOffset, -max(0, contentHeight - 200), 0); // minimum and maximum - no no do not exceed between these numbers
+  } // now using max will allow the scroll wheel to adjust automatically(- i need to check if it works) to the number of events
 }
 
 void mouseClicked() {
