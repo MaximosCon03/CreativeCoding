@@ -1,4 +1,4 @@
-
+boolean showBox = false;
 boolean pageChange = true;
 
 BlackHole hole;
@@ -34,10 +34,22 @@ void draw() {
   
   hole.LineDisplay(pageChange);
   hole.Hole(pageChange);
+  
+  if (showBox == true) {
+    drawBox();
+  }
 }
 
 void mouseClicked() {
-  pageChange = !pageChange;
+  if (dist(mouseX, mouseY, width/2, height/2) < 125) {
+    showBox = true;
+  } else {
+    pageChange = !pageChange;
+  }
+  if (showBox = true) {
+    if () {
+    }
+  }
 }
 
 void drawStars() {
@@ -53,4 +65,10 @@ void drawStars() {
   for (int i = 0; i < starCount; i++) {
     ellipse(starX[i], starY[i], starSize[i], starSize[i]);
   }
+}
+
+void drawBox() {
+  
+  
+  
 }
