@@ -29,27 +29,36 @@ void draw() {
   } else {
     background(0);    // Mundane events
   }
-  
+
   drawStars();
-  
+
   hole.LineDisplay(pageChange);
   hole.Hole(pageChange);
-  
+
   if (showBox == true) {
     drawBox();
   }
 }
 
 void mouseClicked() {
+  float X = width / 2;
+  float Y = height / 2;
+
+  float W = 350;
+  float H = 200;
+  
+  if (showBox == true) {
+    if (mouseX > X - W/2 && mouseX < X + W/2 && mouseY > Y - H/2 && mouseY < Y + H/2) {
+        showBox = false;
+    }
+  }
+  
   if (dist(mouseX, mouseY, width/2, height/2) < 125) {
     showBox = true;
   } else {
     pageChange = !pageChange;
   }
-  if (showBox = true) {
-    if () {
-    }
-  }
+
 }
 
 void drawStars() {
@@ -68,7 +77,22 @@ void drawStars() {
 }
 
 void drawBox() {
-  
-  
-  
+
+  float boxX = width / 2;
+  float boxY = height / 2;
+
+  pushStyle();
+
+
+  rectMode(CENTER);
+
+  fill(30);
+  stroke(255);
+  strokeWeight(2);
+
+  rect(boxX, boxY, 350, 200);
+
+
+
+  popStyle(); // THIS IS THE BEST FUNCTION - saves my prev theme and creates a point in time where i can edit it before it reverts to before the save point so only some designs do this1!!!! RAH
 }
