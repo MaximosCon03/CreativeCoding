@@ -106,30 +106,36 @@ void drawBox() {
   float boxX = width / 2 - (width / 4);
   float boxY = height / 2 + (height / 4);
 
-  pushStyle();
+  boolean Mun = pageChange;
+  int count = Event.dataHandling(Mun);
+  String[] descriptions = Event.FiguredataHandling(Mun);
 
-  noLights(); // Stops the rectangle being affected by lighting
+  pushStyle();
+  noLights();
+  hint(DISABLE_DEPTH_TEST);
 
   rectMode(CENTER);
-
   fill(40);
   stroke(255);
   strokeWeight(2);
-
   rect(boxX, boxY, 550, 400);
 
-
-
-  popStyle(); // THIS IS THE BEST FUNCTION - saves my prev theme and creates a point in time where i can edit it before it reverts to before the save point so only some designs do this1!!!! RAH
-
-  clip(width / 2 - (width / 4), height / 2 + (height / 4), 550, 400);
+  fill(255);
+  textAlign(LEFT, TOP);
+  textSize(16);
+  rectMode(CORNER);          
 
   pushMatrix();
   translate(0, scrollOffset);
 
-
-
+  if (descriptions != null) {
+    for (int i = 0; i < descriptions.length; i++) {
+      float y = boxY - 180 + (i * 80);
+      text(descriptions[i], boxX - 255, y, 510, 70);
+    }
+  }
   popMatrix();
 
-  noClip();
+  hint(ENABLE_DEPTH_TEST);
+  popStyle();
 }
