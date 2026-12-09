@@ -2,7 +2,7 @@ boolean showBox = false;
 boolean pageChange = true;
 
 float scrollOffset = 0;
-float scrollSpeed = 0; // imma make the box scrollable
+float scrollSpeed = 20; // imma make the box scrollable
 
 BlackHole hole;
 Events Event;
@@ -43,6 +43,17 @@ void draw() {
   }
 }
 
+void mouseWheel(MouseEvent event) { // only way
+  float X = width/2;
+  float Y = height/2;
+
+  if (showBox &&
+    mouseX > X - 175 && mouseX < X + 175 &&
+    mouseY > Y - 100 && mouseY < Y + 100) {
+    scrollOffset -= event.getCount() * scrollSpeed;
+    scrollOffset = constrain(scrollOffset, -500, 0); // minimum and maximum - no no do not exceed between these numbers
+  }
+}
 
 void mouseClicked() {
   float X = width / 2 - (width / 4);
@@ -53,7 +64,7 @@ void mouseClicked() {
   if (showBox == true) {
     // Check if clicked inside the box
     if (mouseX > X - W/2 && mouseX < X + W/2 &&
-        mouseY > Y - H/2 && mouseY < Y + H/2) {
+      mouseY > Y - H/2 && mouseY < Y + H/2) {
       showBox = false;
     } else if (dist(mouseX, mouseY, width/2, height/2) < 125) {
       showBox = false;
@@ -104,4 +115,15 @@ void drawBox() {
 
 
   popStyle(); // THIS IS THE BEST FUNCTION - saves my prev theme and creates a point in time where i can edit it before it reverts to before the save point so only some designs do this1!!!! RAH
+
+  clip(width / 2 - (width / 4), height / 2 + (height / 4), 550, 400);
+
+  pushMatrix();
+  translate(0, scrollOffset);
+
+
+
+  popMatrix();
+
+  noClip();
 }
