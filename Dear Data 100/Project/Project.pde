@@ -50,14 +50,15 @@ void draw() {
 }
 
 void mouseWheel(MouseEvent event) { // only way processing can tell when you scroll
-  float X = width/2;
-  float Y = height/2;
+  if (!showBox) return;
+  
+  float boxX = width / 2 - (width / 4);
+  float boxY = height / 2 + (height / 4);
 
-  if (showBox &&
-    mouseX > X - 175 && mouseX < X + 175 &&
-    mouseY > Y - 100 && mouseY < Y + 100) {
+  if (mouseX > boxX - 275 && mouseX < boxX + 275 &&
+    mouseY > boxY - 200 && mouseY < boxY + 200) {
     scrollOffset -= event.getCount() * scrollSpeed;
-    scrollOffset = constrain(scrollOffset, -max(0, contentHeight - 200), 0); // minimum and maximum - no no do not exceed between these numbers
+    scrollOffset = constrain(scrollOffset, -max(0, contentHeight - 400), 0); // minimum and maximum - no no do not exceed between these numbers
   } // now using max will allow the scroll wheel to adjust automatically(- i need to check if it works) to the number of events
 }
 
@@ -102,13 +103,13 @@ void drawStars() {
 }
 
 void drawBox() {
-
   float boxX = width / 2 - (width / 4);
   float boxY = height / 2 + (height / 4);
 
-  boolean Mun = pageChange;
-  int count = Event.dataHandling(Mun);
-  String[] descriptions = Event.FiguredataHandling(Mun);
+  String[] descriptions = Event.FiguredataHandling(pageChange);
+  if (descriptions == null) return;
+
+  contentHeight = descriptions.length * 80;
 
   pushStyle();
   noLights();
@@ -123,18 +124,17 @@ void drawBox() {
   fill(255);
   textAlign(LEFT, TOP);
   textSize(16);
-  rectMode(CORNER);          
+  rectMode(CORNER);
 
-  pushMatrix();
-  translate(0, scrollOffset);
+  float top = boxY - 200;
+  float bottom = boxY + 200;
 
-  if (descriptions != null) {
-    for (int i = 0; i < descriptions.length; i++) {
-      float y = boxY - 180 + (i * 80);
+  for (int i = 0; i < descriptions.length; i++) {
+    float y = top + 10 + (i * 80) + scrollOffset;
+    if (y >= top && y + 70 <= bottom) {
       text(descriptions[i], boxX - 255, y, 510, 70);
     }
   }
-  popMatrix();
 
   hint(ENABLE_DEPTH_TEST);
   popStyle();
