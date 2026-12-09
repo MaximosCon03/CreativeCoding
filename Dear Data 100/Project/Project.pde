@@ -1,6 +1,9 @@
 boolean showBox = false;
 boolean pageChange = true;
 
+float scrollOffset = 0;
+float scrollSpeed = 0; // imma make the box scrollable
+
 BlackHole hole;
 Events Event;
 
@@ -40,26 +43,31 @@ void draw() {
   }
 }
 
-void mouseClicked() {
-  float X = width / 2;
-  float Y = height / 2;
 
-  float W = 350;
-  float H = 200;
-  
+void mouseClicked() {
+  float X = width / 2 - (width / 4);
+  float Y = height / 2 + (height / 4);
+  float W = 550;
+  float H = 400;
+  // If the box is visible as occasionally it fazes out of re
   if (showBox == true) {
-    if (mouseX > X - W/2 && mouseX < X + W/2 && mouseY > Y - H/2 && mouseY < Y + H/2) {
-        showBox = false;
+    // Check if clicked inside the box
+    if (mouseX > X - W/2 && mouseX < X + W/2 &&
+        mouseY > Y - H/2 && mouseY < Y + H/2) {
+      showBox = false;
+    } else if (dist(mouseX, mouseY, width/2, height/2) < 125) {
+      showBox = false;
     }
+    return;
   }
-  
+  // Tooo check if black hole was clicked
   if (dist(mouseX, mouseY, width/2, height/2) < 125) {
     showBox = true;
   } else {
     pageChange = !pageChange;
   }
-
 }
+
 
 void drawStars() {
 
@@ -78,19 +86,20 @@ void drawStars() {
 
 void drawBox() {
 
-  float boxX = width / 2;
-  float boxY = height / 2;
+  float boxX = width / 2 - (width / 4);
+  float boxY = height / 2 + (height / 4);
 
   pushStyle();
 
+  noLights(); // Stops the rectangle being affected by lighting
 
   rectMode(CENTER);
 
-  fill(30);
+  fill(40);
   stroke(255);
   strokeWeight(2);
 
-  rect(boxX, boxY, 350, 200);
+  rect(boxX, boxY, 550, 400);
 
 
 
