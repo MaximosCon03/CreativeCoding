@@ -47,4 +47,17 @@ class Events {
       return IntFigures;
     }
   }
+  
+    // Load the descriptions for each event
+  String[] eventLoad(boolean Mun) {
+
+    String[] IntEvents = loadStrings("InterestingEvents.txt");
+    String[] MunEvents = loadStrings("MundaneEvents.txt");
+
+    if (Mun == true) {
+      return IntEvents;
+    } else {
+      return MunEvents;
+    }
+  }
 }

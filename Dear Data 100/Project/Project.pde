@@ -103,10 +103,10 @@ void drawStars() {
 }
 
 void drawBox() {
-  float boxX = width / 2 - (width / 4);
+  float boxX = width / 2 - (width / 4); 
   float boxY = height / 2 + (height / 4);
 
-  String[] descriptions = Event.FiguredataHandling(pageChange);
+  String[] descriptions = Event.eventLoad(pageChange);
   if (descriptions == null) return;
 
   contentHeight = descriptions.length * 80;
@@ -114,7 +114,7 @@ void drawBox() {
   pushStyle();
   noLights();
   hint(DISABLE_DEPTH_TEST);
-
+  
   rectMode(CENTER);
   fill(40);
   stroke(255);
@@ -125,7 +125,8 @@ void drawBox() {
   textAlign(LEFT, TOP);
   textSize(16);
   rectMode(CORNER);
-
+  
+  // text added to the box
   float top = boxY - 200;
   float bottom = boxY + 200;
 
@@ -136,6 +137,6 @@ void drawBox() {
     }
   }
 
-  hint(ENABLE_DEPTH_TEST);
+  hint(ENABLE_DEPTH_TEST); // hint(ENABLE_DEPTH_TEST) turns the depth buffer back on in P3D
   popStyle();
 }
